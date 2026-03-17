@@ -4915,7 +4915,7 @@ cleanup:
 
 #else                               /* 64-bit */
 
-#define MAX32       ((N->n) * 2)
+#define MAX32       (N->n * 2)
 #define A(j) (j) % 2 ? (uint32_t) (N->p[(j)/2] >> 32) : \
     (uint32_t) (N->p[(j)/2])
 #define STORE32                                   \
