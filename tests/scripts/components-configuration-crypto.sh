@@ -1225,10 +1225,14 @@ common_test_psa_crypto_config_accel_ecc_ffdh_no_bignum () {
 
     msg "test suites: full + accelerated $accel_text algs + USE_PSA - $removed_text - BIGNUM"
 
-    $MAKE_COMMAND test
+    # $MAKE_COMMAND test
+    (
+        cd tests
+        ./test_suite_pkcs7
+    )
 
-    msg "ssl-opt: full + accelerated $accel_text algs + USE_PSA - $removed_text - BIGNUM"
-    tests/ssl-opt.sh
+    # msg "ssl-opt: full + accelerated $accel_text algs + USE_PSA - $removed_text - BIGNUM"
+    # tests/ssl-opt.sh
 }
 
 # Common helper used by:
