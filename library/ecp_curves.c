@@ -4909,13 +4909,13 @@ cleanup:
 
 #if defined(MBEDTLS_HAVE_INT32)  /* 32 bit */
 
-#define MAX32       N->n
+#define MAX32       (N->n)
 #define A(j)      N->p[j]
 #define STORE32     N->p[i] = cur;
 
 #else                               /* 64-bit */
 
-#define MAX32       N->n * 2
+#define MAX32       (N->n * 2)
 #define A(j) (j) % 2 ? (uint32_t) (N->p[(j)/2] >> 32) : \
     (uint32_t) (N->p[(j)/2])
 #define STORE32                                   \
