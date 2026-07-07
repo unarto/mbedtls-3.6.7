@@ -274,6 +274,7 @@ component_build_no_ssl_srv () {
     scripts/config.py unset MBEDTLS_SSL_SRV_C
     scripts/config.py unset DEBUG_C
     $MAKE_COMMAND CC=gcc CFLAGS='-Werror -Wall -Wextra -O1 -Wmissing-prototypes'
+    ! nm library/libmbedtls.a | sed 's/.* //' | grep -x -F mbedtls_debug_print_buf
 }
 
 component_build_no_ssl_cli () {
@@ -282,6 +283,7 @@ component_build_no_ssl_cli () {
     scripts/config.py unset MBEDTLS_SSL_CLI_C
     scripts/config.py unset DEBUG_C
     $MAKE_COMMAND CC=gcc CFLAGS='-Werror -Wall -Wextra -O1 -Wmissing-prototypes'
+    ! nm library/libmbedtls.a | sed 's/.* //' | grep -x -F mbedtls_debug_print_buf
 }
 
 component_test_no_max_fragment_length () {
